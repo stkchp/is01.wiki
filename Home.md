@@ -10,3 +10,17 @@ Welcome to the is01 wiki!
 [505951.748966] usb 2-6: Manufacturer: SHARP Corporation
 [505951.748967] usb 2-6: SerialNumber: SSHDO028789
 ```
+
+## /proc/mtd
+
+```
+dev:    size   erasesize  name
+mtd0: 00b00000 00020000 "boot"
+mtd1: 00500000 00020000 "cache"
+mtd2: 00b00000 00020000 "recovery"
+mtd3: 00180000 00020000 "splash"
+mtd4: 00b40000 00020000 "ipl"
+mtd5: 10000000 00020000 "system"
+mtd6: 00300000 00020000 "log"
+mtd7: 06420000 00020000 "userdata"
+```
