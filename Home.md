@@ -24,3 +24,10 @@ mtd5: 10000000 00020000 "system"
 mtd6: 00300000 00020000 "log"
 mtd7: 06420000 00020000 "userdata"
 ```
+
+## system系をバックアップする
+
+```
+# adb shell tar czf - -C /system --exclude ./logphy_mapping.bin --exclude ./proc --exclude ./dev . | sed 's/\r$//' > system.tar.gz
+# adb shell tar czf - -C /sqlite_journals . | sed 's/\r$//' > sqlite_journals.tar.gz
+```
