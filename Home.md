@@ -49,7 +49,7 @@ bash-4.1# cat /sys/devices/system/soc/soc0/version
 
 ```
 qsd8x50_init()
-  socinfo_init()
+  socinfo_init() -- /sys/devices/system/soc以下を作成する
     smem_alloc(SMEM_HW_SW_BUILD_ID, sizeof(struct socinfo_v3))
     smem_alloc(SMEM_HW_SW_BUILD_ID, sizeof(struct socinfo_v2))
     smem_alloc(SMEM_HW_SW_BUILD_ID, sizeof(struct socinfo_v1))
@@ -76,4 +76,72 @@ qsd8x50_init()
   kgsl_phys_memory_init()
   // keypad?
   msm_init_pmic_vibrator()
+```
+
+- iomem
+
+```
+00000000-00000000 : smc91x.0
+02cc2000-02ec1fff : kgsl_phys_memory
+  02cc2000-02ec1fff : kgsl
+20000000-2e7fffff : System RAM
+  20030000-204e2fff : Kernel text
+  204e4000-20655ef3 : Kernel data
+88000000-880000ff : s1r72v05.0
+a0000000-a001ffff : kgsl_reg_memory
+a0100000-a01001ff : msm_tsif.0
+a0200000-a0200fff : msm_serial_hs.0
+a0300000-a0300fff : msm_sdcc.1
+a0400000-a0400fff : msm_sdcc.2
+a0700000-a0700004 : audio_base_addr
+a0800000-a08003ff : msm_hsusb_host.0
+  a0800000-a08003ff : msm_hsusb_otg
+    a0800000-a08003ff : msm_hsusb_periphera
+a0a00000-a0a007ff : msm_nand_phys
+a1200000-a1200fff : spi_base
+a9900000-a9900fff : msm_i2c.0
+  a9900000-a9900fff : msm_i2c
+a9c00000-a9c00fff : msm_serial.2
+  a9c00000-a9c00fff : msm_serial
+aa200000-aa2effff : mdp
+aa300000-aa300fff : tssc
+  aa300000-aa300fff : msm_touchscreen
+aa400000-aa400fff : tvenc
+aa600000-aa600fff : pmdh
+aa700000-aa700fff : emdh
+```
+
+- ioports
+
+```
+00000013-00000013 : gpio_ext_wake
+00000015-00000015 : gpio_host_wake
+00000044-00000044 : aux_pcm_dout
+00000045-00000045 : aux_pcm_din
+00000046-00000046 : aux_pcm_syncout
+00000047-00000047 : aux_pcm_clkin_a
+0000008e-0000008e : cc_i2s_clk
+0000008f-0000008f : sdac_wsout
+00000090-00000090 : sdac_din
+00000091-00000091 : sdac_dout
+00000092-00000092 : audio_master_clkout
+```
+
+- partitions
+
+```
+major minor  #blocks  name
+
+  31        0      11264 mtdblock0
+  31        1       5120 mtdblock1
+  31        2      11264 mtdblock2
+  31        3       1536 mtdblock3
+  31        4      11520 mtdblock4
+  31        5     262144 mtdblock5
+  31        6       3072 mtdblock6
+  31        7     102528 mtdblock7
+ 254        0   33554432 stheno
+ 179        0    3870720 mmcblk0
+ 179        1    3670016 mmcblk0p1
+ 179        2     200704 mmcblk0p2
 ```
