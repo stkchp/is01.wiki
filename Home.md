@@ -47,7 +47,43 @@ bash-4.1# cat /sys/devices/system/soc/soc0/version
 2.0
 ```
 
+
+- arch/arm/kernel/setup.c
+
 ```
+setup_arch()
+  setup_processor()
+    lookup_processor_type(read_cpuid_id())
+    printk("CPU: %s [%08x] revision %d (ARMv%s),
+      cr=%08lx\n", cpu_name, read_cpuid_id(),
+      read_cpuid_id() & proc_arch[cpu_architecture()], cr_alignment)
+    // CPU: ARMv7 Processor [510f00f2] revision 2 (ARMv7), cr=10c5387f
+    cacheid_init()
+    // CPU: VIPT nonaliasing data cache, VIVT ASID tagged instruction cache
+    cpu_proc_init()
+    // 
+  setup_machine(machine_arch_type)
+    lookup_machine_type()
+  if(softreboot)
+    reboot_setup("s")
+  // bootパラメータ解析
+  ...
+  paging_init(mdesc)
+  request_standard_resources(&meminfo, mdesc)
+  cpu_init()
+  early_trap_init()
+```
+
+- arch/arm/mach-msm/board-deckard.c
+
+```
+マシンタイプは"deckard"で作られている模様
+
+
+machine_is_deckard()で判断
+
+
+
 qsd8x50_init()
   socinfo_init() -- /sys/devices/system/soc以下を作成する
     smem_alloc(SMEM_HW_SW_BUILD_ID, sizeof(struct socinfo_v3))
@@ -60,8 +96,14 @@ qsd8x50_init()
       socinfo_create_files(&soc_sys_device, socinfo_v1_files, ARRAY_SIZE(socinfo_v1_files))
       socinfo_create_files(&soc_sys_device, socinfo_v2_files, ARRAY_SIZE(socinfo_v2_files))
       socinfo_create_files(&soc_sys_device, socinfo_v3_files, ARRAY_SIZE(socinfo_v3_files))
-  qsd8x50_cfg_smc91x()
+  qsd8x50_cfg_smc91x() -- ほぼ何もしていない
   msm_acpu_clock_init(&qsd8x50_clock_data)
+    mutex_init(&drv_state.lock)
+    acpu_freq_tbl_fixup() -- CDMA向けの設定
+    acpuclk_init() -- 
+    lpj_init()
+    cpufreq_table_init()
+    cpufreq_frequency_table_get_attr(freq_table, smp_processor_id())
   platform_add_devices(devices, ARRAY_SIZE(devices))
   msm_fb_add_devices()
   config_camera_off_gpios()
